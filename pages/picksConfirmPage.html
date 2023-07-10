@@ -1,0 +1,16 @@
+<p>
+    <b>Your picks have been successfully submitted.&nbsp; 
+        Here&nbsp; is a confirmation of your picks if you wish to print them.</b></p>
+<p>Good luck this week!</p>
+<p>The Commish</p>
+<hr>
+<p>Entrant Name: <font color="#FF0000"><b>{{picksInfo[0].split('#')[3]}}</b></font></p>
+<p>Week Number: <font color="#FF0000"><b>{{picksInfo[0].split('#')[2]}}</b></font></p>
+<table class="table table-bordered table-condensed">
+    <tr>       
+        <td ng-repeat="pick in picksInfo"><font size="2">{{pick.split('#')[0]}}&nbsp;{{pick.split('#')[1]}}</font></td>      
+    </tr>
+</table>
+<br>
+<hr>
+<p><b>Your entry was submitted with a Date/Time stamp of:<i><font color="#ff0000">{{timeStamp}}</font></i></b></p>

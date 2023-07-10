@@ -1,0 +1,12 @@
+<p>Summary of picks entered for week {{weekNumber}}</p>
+<br />
+<!--<code>{{ pickSummary | json }}</code>-->
+<h3 ng-if="userLoggedIn == false">You must be logged in to view the pick summaries.</h3>
+<h3 ng-if="userLoggedIn && (pickSummary === undefined || pickSummary === '')">You must submit your picks before viewing the pick summaries.</h3>
+
+<table class="table table-bordered table-hover table-condensed">
+    <tr ng-repeat="item in pickSummary">
+        <td ng-repeat="pickEntry in item" ng-class="getWinnerClass(pickEntry,winnersArray, redPickTeams)"> {{pickEntry}}</td>   
+        <!--<td ng-repeat="pickEntry in item" ng-if="$index === 0 && pickEntry === activeUserName" class=info> {{pickEntry}}</td>-->
+    </tr>
+</table>

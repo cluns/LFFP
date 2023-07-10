@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<!-- define angular app -->
+<html ng-app="lffpApp">
+
+<head>
+    <title>{{pageTitle}}</title>
+
+    <link rel="stylesheet" href="css/LFFP_Override.css" type="text/css"/>
+    <link rel="stylesheet" href="//netdna.bootstrapcdn.com/font-awesome/4.0.0/css/font-awesome.css" />     
+    <link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+
+    <script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular.min.js"></script>
+    <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular-route.js"></script>
+    <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.2.25/angular-cookies.js"></script>
+    <!--<script src="//ajax.googleapis.com/ajax/libs/angularjs/X.Y.Z/angular-cookies.js"></script>-->             
+    <script src="javascript/lffpScript.js"></script>
+</head>
+
+<body ng-controller="mainController">
+<div class="container">
+<!--    <div align="center">          
+        <a href="#"><img border="0" src="images/logo.gif" alt="LFFP ONLINE"/></a> 
+      </div>-->
+<h1 class="text-center" style="color: rgb(113, 56, 41); font-family: Freestyle Script;">Lunsford Family Football Pool</h1>
+  <nav class="navbar navbar-default">
+
+<!--      <a href="#"><img border="0" src="images/logo.gif" alt="LFFP ONLINE"/></a>   -->
+<!--      <div class="navbar-header">          
+        <a href="#"><img border="0" src="images/logo.gif" alt="LFFP ONLINE"/></a> 
+      </div>-->
+      
+      <ul class="nav navbar-nav">
+        <li class="{{homeActive}}"><a href="#"><i class="fa fa-home"></i> Home</a></li>
+        <li class="dropdown {{pickSheetsActive}}">
+            <a data-toggle="dropdown" class="dropdown-toggle" >Pick Sheets<b class="caret"></b></a>
+            <ul role="menu" class="dropdown-menu">
+                <li ng-click="getPickSheet('1')"><a href="#pickSheets">Week 1</a></li>
+                <li ng-click="getPickSheet('2')"><a href="#pickSheets">Week 2</a></li>
+                <li ng-click="getPickSheet('3')"><a href="#pickSheets">Week 3</a></li>
+                <li ng-click="getPickSheet('4')"><a href="#pickSheets">Week 4</a></li>
+                <li ng-click="getPickSheet('5')"><a href="#pickSheets">Week 5</a></li>
+                <li ng-click="getPickSheet('6')"><a href="#pickSheets">Week 6</a></li>
+                <li ng-click="getPickSheet('7')"><a href="#pickSheets">Week 7</a></li>
+                <li ng-click="getPickSheet('8')"><a href="#pickSheets">Week 8</a></li>
+                <li ng-click="getPickSheet('9')"><a href="#pickSheets">Week 9</a></li>
+                <li ng-click="getPickSheet('10')"><a href="#pickSheets">Week 10</a></li>
+                <li ng-click="getPickSheet('11')"><a href="#pickSheets">Week 11</a></li>
+                <li ng-click="getPickSheet('12')"><a href="#pickSheets">Week 12</a></li>
+                <li ng-click="getPickSheet('13')"><a href="#pickSheets">Week 13</a></li>
+                <li ng-click="getPickSheet('14')"><a href="#pickSheets">Week 14</a></li>
+                <li ng-click="getPickSheet('15')"><a href="#pickSheets">Week 15</a></li>
+                <li ng-click="getPickSheet('16')"><a href="#pickSheets">Week 16</a></li>
+                <li ng-click="getPickSheet('17')"><a href="#pickSheets">Week 17</a></li>
+                <li ng-click="getPickSheet('18')"><a href="#pickSheets">Week 18</a></li>
+            </ul>
+        </li>
+        <li class="dropdown {{picksSummaryActive}}">
+            <a data-toggle="dropdown" class="dropdown-toggle" >Pick Summaries<b class="caret"></b></a>
+            <ul role="menu" class="dropdown-menu">
+                <li ng-click="getPicksSummary('1')"><a href="#pickSummaries">Week 1</a></li>
+                <li ng-click="getPicksSummary('2')"><a href="#pickSummaries">Week 2</a></li>
+                <li ng-click="getPicksSummary('3')"><a href="#pickSummaries">Week 3</a></li>
+                <li ng-click="getPicksSummary('4')"><a href="#pickSummaries">Week 4</a></li>
+                <li ng-click="getPicksSummary('5')"><a href="#pickSummaries">Week 5</a></li>
+                <li ng-click="getPicksSummary('6')"><a href="#pickSummaries">Week 6</a></li>
+                <li ng-click="getPicksSummary('7')"><a href="#pickSummaries">Week 7</a></li>
+                <li ng-click="getPicksSummary('8')"><a href="#pickSummaries">Week 8</a></li>
+                <li ng-click="getPicksSummary('9')"><a href="#pickSummaries">Week 9</a></li>
+                <li ng-click="getPicksSummary('10')"><a href="#pickSummaries">Week 10</a></li>
+                <li ng-click="getPicksSummary('11')"><a href="#pickSummaries">Week 11</a></li>
+                <li ng-click="getPicksSummary('12')"><a href="#pickSummaries">Week 12</a></li>
+                <li ng-click="getPicksSummary('13')"><a href="#pickSummaries">Week 13</a></li>
+                <li ng-click="getPicksSummary('14')"><a href="#pickSummaries">Week 14</a></li>
+                <li ng-click="getPicksSummary('15')"><a href="#pickSummaries">Week 15</a></li>
+                <li ng-click="getPicksSummary('16')"><a href="#pickSummaries">Week 16</a></li>
+                <li ng-click="getPicksSummary('17')"><a href="#pickSummaries">Week 17</a></li>
+                <li ng-click="getPicksSummary('18')"><a href="#pickSummaries">Week 18</a></li>
+            </ul>
+        </li>
+        <li class="dropdown {{weeklyStandingsActive}}">
+            <a data-toggle="dropdown" class="dropdown-toggle" >Weekly Standings <b class="caret"></b></a>
+            <ul role="menu" class="dropdown-menu">
+                <li ng-click="getStandings('1')"><a href="#weeklyStandings">Week 1</a></li>
+                <li ng-click="getStandings('2')"><a href="#weeklyStandings">Week 2</a></li>
+                <li ng-click="getStandings('3')"><a href="#weeklyStandings">Week 3</a></li>
+                <li ng-click="getStandings('4')"><a href="#weeklyStandings">Week 4</a></li>
+                <li ng-click="getStandings('5')"><a href="#weeklyStandings">Week 5</a></li>
+                <li ng-click="getStandings('6')"><a href="#weeklyStandings">Week 6</a></li>
+                <li ng-click="getStandings('7')"><a href="#weeklyStandings">Week 7</a></li>
+                <li ng-click="getStandings('8')"><a href="#weeklyStandings">Week 8</a></li>
+                <li ng-click="getStandings('9')"><a href="#weeklyStandings">Week 9</a></li>
+                <li ng-click="getStandings('10')"><a href="#weeklyStandings">Week 10</a></li>
+                <li ng-click="getStandings('11')"><a href="#weeklyStandings">Week 11</a></li>
+                <li ng-click="getStandings('12')"><a href="#weeklyStandings">Week 12</a></li>
+                <li ng-click="getStandings('13')"><a href="#weeklyStandings">Week 13</a></li>
+                <li ng-click="getStandings('14')"><a href="#weeklyStandings">Week 14</a></li>
+                <li ng-click="getStandings('15')"><a href="#weeklyStandings">Week 15</a></li>
+                <li ng-click="getStandings('16')"><a href="#weeklyStandings">Week 16</a></li>
+                <li ng-click="getStandings('17')"><a href="#weeklyStandings">Week 17</a></li>
+                <li ng-click="getStandings('18')"><a href="#weeklyStandings">Week 18</a></li>
+            </ul>
+        </li>
+        <li class="{{standingsActive}}"><a href="#overallStandings"><i class="fa fa-sort-amount-asc"></i> Overall Standings</a></li>
+<!--        <li class="{{commentsActive}}"><a href="#comments"><i class="fa fa-comment-o"></i> Comments</a></li>-->
+        <li class="{{historyActive}}"><a href="#history"><i class="fa fa-file-text"></i> History</a></li>
+        <li ng-show="showAdminMenu" class="dropdown">
+            <a data-toggle="dropdown" class="dropdown-toggle" >Admin <b class="caret"></b></a>
+            <ul role="menu" class="dropdown-menu multi-level">
+                <li><a href="#createWeeklySchedule">Create Weekly Schedule</a></li>
+                <li class="dropdown-submenu">
+                    <a data-toggle="dropdown" class="dropdown-toggle" >Update Weekly Scores</a>
+                    <ul role="menu" class="dropdownh-menu">
+                        <li ng-click="updateWeeklyScores('1')"><a href="#updateWeeklyScores">Week 1</a></li>
+                        <li ng-click="updateWeeklyScores('2')"><a href="#updateWeeklyScores">Week 2</a></li>
+                        <li ng-click="updateWeeklyScores('3')"><a href="#updateWeeklyScores">Week 3</a></li>
+                        <li ng-click="updateWeeklyScores('4')"><a href="#updateWeeklyScores">Week 4</a></li>
+                        <li ng-click="updateWeeklyScores('5')"><a href="#updateWeeklyScores">Week 5</a></li>
+                        <li ng-click="updateWeeklyScores('6')"><a href="#updateWeeklyScores">Week 6</a></li>
+                        <li ng-click="updateWeeklyScores('7')"><a href="#updateWeeklyScores">Week 7</a></li>
+                        <li ng-click="updateWeeklyScores('8')"><a href="#updateWeeklyScores">Week 8</a></li>
+                        <li ng-click="updateWeeklyScores('9')"><a href="#updateWeeklyScores">Week 9</a></li>
+                        <li ng-click="updateWeeklyScores('10')"><a href="#updateWeeklyScores">Week 10</a></li>
+                        <li ng-click="updateWeeklyScores('11')"><a href="#updateWeeklyScores">Week 11</a></li>
+                        <li ng-click="updateWeeklyScores('12')"><a href="#updateWeeklyScores">Week 12</a></li>
+                        <li ng-click="updateWeeklyScores('13')"><a href="#updateWeeklyScores">Week 13</a></li>
+                        <li ng-click="updateWeeklyScores('14')"><a href="#updateWeeklyScores">Week 14</a></li>
+                        <li ng-click="updateWeeklyScores('15')"><a href="#updateWeeklyScores">Week 15</a></li>
+                        <li ng-click="updateWeeklyScores('16')"><a href="#updateWeeklyScores">Week 16</a></li>
+                        <li ng-click="updateWeeklyScores('17')"><a href="#updateWeeklyScores">Week 17</a></li>
+                        <li ng-click="updateWeeklyScores('18')"><a href="#updateWeeklyScores">Week 18</a></li>
+                    </ul>
+                </li>
+                <li><a href="#updateOverallStandings">Update Overall Standings</a></li>
+            </ul>
+        </li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right" style="margin-right: 0px;">
+        <li ng-show="showLogon" class="{{logonActive}}" > <a href="#logon">Logon</a></li>
+        <li ng-show="showLogoff" class="{{logoffActive}}" > <a href="#logoff">Logoff</a></li>
+<!--        <li  class="{{logonActive}}" > <a href="#logon">Logon </a></li>
+        <li  class="{{logoffActive}}" > <a href="#logoff">Logoff {{showLogoff}}</a></li>-->
+      </ul>
+
+  </nav>
+</div>
+
+  <div id="main" class="container">
+  
+    <!-- angular templating -->
+		<!-- this is where content will be injected -->
+    <div ng-view></div>
+    
+  </div>
+ 
+</body>
+
+</html>

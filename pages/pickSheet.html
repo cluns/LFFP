@@ -1,0 +1,73 @@
+<form name="pickSheet" ng-submit="submitPickSheet()">
+    <div class="row">
+  	<div class="col-xs-7">
+            <table width="100%" border="0">
+                <tr>
+                    <td>
+                        <table align="left" width="100%" border="0">
+                          <tr>
+                            <td width="50%"><b><font color="red">Week #{{weekNumber}}</font></b>&nbsp;&nbsp;({{totalGames}} Games,  {{totalPoints}} Points Available)  </td>
+                            <td width="50%"> 
+                              <div align="right"><b>Player Name: </b>
+                                  <select name="userName" id="userName" ng-model="pickSheetFormInfo.userName" ng-change="checkIfEntryExists()" required>
+                                      <option ng-repeat="player in playerNames" value="{{player}}">{{player}}</option>
+                                  </select>                                  
+                              </div>                               
+                            </td>
+                          </tr>
+                          <tr>
+                              <td colspan="2">
+                                <ul class="list-group" style="margin-top:20px;">
+                                    <li ng-show="playerEntryExists" class="list-group-item list-group-item-danger">{{playerEntryExists}}</li>
+                                    <li ng-show="playerNameRequired"class="list-group-item list-group-item-danger">{{playerNameRequired}}</li>
+                                    <li ng-show="totalPointsError"class="list-group-item list-group-item-danger">{{totalPointsError}}</li>
+                                    <li ng-show="gameSelectionRequired"class="list-group-item list-group-item-danger">{{gameSelectionRequired}}</li>
+                                </ul>
+                              </td>
+                          </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr><td colspan="2" height="10px"> </td></tr>
+                <tr>
+                    <td>
+                        <table class="table table-condensed">
+                            <tr ng-repeat="item in sheetInfo">
+                                <td ng-if="item.gameNum == 0" colspan="4" bgcolor="e7e7e7"><font size="2" color="#000000"><b>{{item.dayInd}}</b></font></td>
+                                <td ng-if="item.gameNum > 0" width="37%"> <font size="2"> 
+                                    <input type="radio" name="game{{item.gameNum}}" value="{{item.team1AbbrName}}" ng-model="pickSheetFormInfo.game[item.gameNum]" style="font-weight: 700"><b>
+                                    {{item.team1FullName}}</b></font></td>
+                                <td ng-if="item.gameNum > 0" width="17%"> 
+                                    <div align="left"><b><font size="2">AT</font></b></div>
+                                </td>
+                                <td ng-if="item.gameNum > 0" width="37%"> <font size="2"> 
+                                    <input type="radio" name="game{{item.gameNum}}" value="{{item.team2AbbrName}}" ng-model="pickSheetFormInfo.game[item.gameNum]" style="font-weight: 700"><b>
+                                    {{item.team2FullName}} </b> </font>
+                                </td>
+                                <td ng-if="item.gameNum > 0" width="14%"> <font size="2"> 
+                                    <input type="text" maxlength="2" name="points{{item.gameNum}}" ng-model="pickSheetFormInfo.points[item.gameNum]" size="2"></font>
+                                </td>
+                            </tr>
+                            <tr> 
+                                <td colspan="4"><font size="2" color="Red">Please DO NOT "Double" click the submit button.</font></td>
+                            </tr>
+                            <tr> 
+                              <td width="37%"> <font size="2"> 
+                                <input type="submit" name="Submit" value="Submit Weekly Picks" style="font-weight: bold">
+                                </font></td>
+                              <td width="17%"> 
+                                <div align="left"></div>
+                              </td>
+                              <td width="37%" align="center"> <font size="2"> 
+                                  <input type="reset" name="Reset" value="Reset Values"  ng-click="reset() "style="font-weight: bold">
+                                </font></td>
+                              <td width="14%">&nbsp;</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>	 
+        </div>
+    </div>    
+    <span ng-show="systemError">{{systemError}}</span>    
+</form>

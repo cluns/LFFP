@@ -1,0 +1,10 @@
+[20-Dec-2022 16:32:38 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[20-Dec-2022 16:32:58 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[20-Dec-2022 16:33:20 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[20-Dec-2022 16:33:57 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[26-Dec-2022 15:41:02 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[26-Dec-2022 15:41:20 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[26-Dec-2022 15:41:41 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[26-Dec-2022 15:44:21 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[26-Dec-2022 15:45:13 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2
+[08-Apr-2023 14:03:30 UTC] PHP Deprecated:  mysql_connect(): The mysql extension is deprecated and will be removed in the future: use mysqli or PDO instead in /home/bwij7zql1awq/public_html/lffp/opendb.php on line 2

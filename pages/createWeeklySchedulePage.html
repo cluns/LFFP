@@ -1,0 +1,67 @@
+<form name="weeklySchedule" ng-submit="submitWeeklySchedule()">
+    <div class="row">
+        <div class="col-xs-7">  	
+            <p align="center"><b>Admin Screen - Enter Weekly Schedule<br></b></p>
+            <p>
+                <b>Select the Week:&nbsp; </b>            
+    <!--        set array with values 1-17 called $scope.weeksArray-->
+                <select name="weekNumber" id="weekNumber" ng-model="weekEntryFormInfo.weekNumber" >
+                    <option ng-repeat="weekNum in weeksArray" value="{{weekNum}}">{{weekNum}}</option>
+                </select>
+            </p>
+            <br>
+            <strong>Select the match-ups:</strong><br>
+            <table class="table table-condensed">
+                <tr>
+                    <td><strong>Game#</strong></td>
+                    <td><strong>Team1&nbsp;</strong></td>
+                    <td>&nbsp;</td>
+                    <td><strong>Team2</strong></td>
+                    <td><strong>Day</strong></td>
+                </tr>
+            <!-- set array with values 1-16 called $scope.numbers-->
+                <tr ng-repeat="num in numbers">
+                    <td>{{num}}</td>
+                    <td>
+                        <select ng-model="weekEntryFormInfo.team1game[num]" name="team1game{{num}}">
+                        <!--  array 0 is team full name                -->
+                            <option ng-repeat="teamString in teamsArray" value="{{teamString}}">{{teamString.split('#')[0]}}</option>
+                        </select>
+                    </td>
+                    <td><b>AT</b></td>
+                    <td>
+                        <select ng-model="weekEntryFormInfo.team2game[num]" name="team2game{{num}}">
+                        <!--  array 0 is team full name                -->
+                            <option ng-repeat="teamString in teamsArray" value="{{teamString}}">{{teamString.split('#')[0]}}</option>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="day{{num}}" ng-model="weekEntryFormInfo.day[num]">
+                            <option value="WEDNESDAY">WED</option>
+                            <option value="THURSDAY">THURS</option>
+                            <option value="FRIDAY">FRI</option>
+                            <option value="SATURDAY">SAT</option>
+                            <option value="SUNDAY">SUN</option>
+                            <option value="MONDAY">MON</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <p>
+                <b>Number of Games:&nbsp;</b>
+                <select name="numGames" ng-model="weekEntryFormInfo.numGames">
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                </select>
+            </p>
+            <p>
+            <br>
+            <input type="submit" name="Submit" value="Submit Update" style="font-weight: bold">&nbsp; 
+            <input type="reset" name="Reset" value="Reset Values"  ng-click="reset()" style="font-weight: bold"></p>
+        </div>
+    </div>
+    <span ng-show="systemError">{{systemError}}</span>
+    <span ng-show="successMessage">{{successMessage}}</span>
+</form>

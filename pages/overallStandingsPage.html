@@ -1,0 +1,26 @@
+<table width="67%" border="0">
+  <tr>
+    <td>
+        <form method="post" action="overallStandingsResults_NEW.php"><font size="4"><u><strong>    
+        LFFP {{year}} Overall Standings - Update Page<br></strong></u></font>
+        <br>
+        <table width="50%" border="1">
+            <tr>
+                <td><strong>Name</strong></td>
+                <td><strong>Points<br></strong></td>
+                <td><strong>TB1</strong></td>
+                <td><strong>TB2</strong></td>
+            </tr>
+                <tr ng-repeat="item in overallStandingsInfo">
+                    <td><input type="text" value="{{item.fieldKey}}" name="{{item.fieldKey}}name"></td>
+                    <td><input type="text" value="{{item.points}}" name="{{item.fieldKey}}points"></td>
+                    <td><input type="text" value="{{item.tb1}}" name="{{item.fieldKey}}TB1"></td>
+                    <td><input type="text" value="{{item.tb2}}" name="{{item.fieldKey}}TB2"></td>
+            </tr>
+        </table> 
+        <p> 
+        <input type="submit" value="Submit" name="Submit">     
+        </form>
+    </td>
+  </tr>
+</table> 

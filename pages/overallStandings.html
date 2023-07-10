@@ -1,0 +1,27 @@
+  <div class="row">
+  	<div class="col-xs-6"> 
+		  <table align="center" border="0"  cellpadding="2"  class="table table-striped">
+		        <tr>
+		        	<td ></td>
+		                <td ><u>PLAYER</u></td>
+		                <td align="right">
+		                    <div style="padding-right: 15px;">
+		                        <u>POINTS</u>
+		                    </div> 
+		                </td>
+		        	<td  align="right"><u>TB1</u></td>
+		        	<td  align="right"><u>TB2</u></td>
+		        </tr>		
+		        <tr ng-repeat="item in items" ng-class="getClass(item.Name)"> 
+		            <td >{{$index + 1}}</td>
+		            <td >{{item.Name}}</td>
+		            <td ><div align="right" style="padding-right: 15px;">{{item.Points | number:2}}</div></td>
+		            <td ><div align="right">{{item.TB1 | number:2}}</div></td>
+		            <td ><div align="right">{{item.TB2 | number:2}}</div></td>
+		        </tr>
+		        <tr ng-if="items.length == 0">
+		            <td> <strong>No results found...</strong></td>
+		        </tr>
+		  </table>
+  </div>
+</div>

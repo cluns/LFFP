@@ -1,0 +1,56 @@
+<div> 
+	<br />
+	Weekly Standings Page
+
+<table width="80%" border="0" cellspacing="2" cellpadding="2">
+    <tr>        
+        <td colspan="2"> 
+          <p><b> <font color="#0000FF" size="2" face="Georgia, Times New Roman, Times, serif"> 
+            Week #{{weekNumber}} Standings updated as of: <font color="#ff0000">{{lastUpdated}}</font></font></b></p>
+
+        </td>
+    </tr>
+    <tr>
+        <td width="37%">
+          <b>
+            <font size="2" face="Georgia, Times New Roman, Times, serif">
+              <u>Sorted by points won</u>
+            </font></b>
+        </td>
+        <td width="63%">
+          <b>
+            <font size="2" face="Georgia, Times New Roman, Times, serif">
+              <u>Sorted by points lost</u>
+            </font></b>
+        </td>
+    </tr>
+    <tr>        
+        <td width="37%" valign="top"> 
+            <table class="weekly table table-striped">
+                <tr ng-repeat="item in winData">
+                    <td>{{item.place}}</td>
+                    <td>{{item.name}}</td>
+                    <td align="right">{{item.points | number:2}}</td>
+                </tr>
+            </table>
+        </td>        
+        <td width="63%" valign="top"> 
+            <table class="weekly table table-striped" >
+                <tr ng-repeat="item in lossData">
+                    <td>{{item.place}}</td>
+                    <td>{{item.name}}</td>
+                    <td align="right">{{item.points | number:2}}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<p>Summary of picks entered for week {{weekNumber}}</p>
+<br />
+<table class="lookup">
+    <tr>
+        <td>'.$playerName.'</td>
+        <td>'.$info["Pick"].' '.$info["Points"].'</td>
+    </tr>
+</table> 

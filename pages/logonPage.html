@@ -1,0 +1,32 @@
+<form name="logon" ng-submit="loginUser()">
+    <table align="center" width="100%" border="0">
+        <tr>
+                <td colspan="2">Please Log on with your User Name and Password</td>
+        <tr>
+                <td height="50" width="104">User Name:</td>
+                <td width="495">
+                    <select name="userName" id="userName" ng-model="loginFormInfo.userName">
+                        <option ng-repeat="player in playerNames" value="{{player}}">{{player}}</option>
+                    </select>                           
+                </td>
+        </tr>
+        <tr>
+                <td width="104">Password:</td>
+                <td width="495">
+                        <input type="password" name="password" ng-model="loginFormInfo.password"/>
+                </td>
+        </tr>  				
+        <tr>
+                <td height="50" width="104">&nbsp;</td>
+                <td width="495">
+                        <button type="submit">Logon</button>
+                </td>
+        </tr>
+    </table>
+ <span ng-show="nameRequired">{{nameRequired}}</span>
+ <span ng-show="passwordRequired">{{passwordRequired}}</span>
+ <span ng-show="invalidPassword">{{invalidPassword}}</span>
+ {{loggedIn}}<br>
+            {{userRole}}
+            
+</form>
